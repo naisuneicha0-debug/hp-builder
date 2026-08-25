@@ -1299,7 +1299,7 @@ ${innerMobile}
 
       {showCode && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-6">
-          <div className="bg-white rounded-lg w-full max-w-2xl max-h-[80vh] flex flex-col">
+          <div className="bg-white rounded-lg w-full max-w-2xl h-[80vh] flex flex-col">
             <div className="flex items-center justify-between p-3 border-b">
               <span className="text-sm font-medium">生成されたHTML</span>
               <button onClick={() => setShowCode(false)} className="p-1">
