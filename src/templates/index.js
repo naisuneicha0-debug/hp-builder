@@ -7,8 +7,9 @@ import * as gallery from "./gallery.js";
 import * as notice from "./notice.js";
 import * as apple from "./apple.js";
 import * as lens from "./lens.js";
+import * as circleWipe from "./circleWipe.js";
 
-const modules = [hero, profile, gallery, notice, apple, lens];
+const modules = [hero, profile, gallery, notice, apple, lens, circleWipe];
 
 export const TEMPLATES = modules.map((m) => m.template);
 export const SAMPLE_DATA = Object.fromEntries(modules.map((m) => [m.template.id, m.sample]));

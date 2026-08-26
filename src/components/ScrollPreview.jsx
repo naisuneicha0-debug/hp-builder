@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CW, MW, flattenSections, imgRadius, revealCss, textStyle } from "../lib/layout.js";
+import { CW, MW, flattenSections, imgRadius, revealCss, entranceCss, textStyle } from "../lib/layout.js";
 import LensLayer from "./LensLayer.jsx";
 
 export default function ScrollPreview({ template, getSlotValue }) {
@@ -34,6 +34,7 @@ export default function ScrollPreview({ template, getSlotValue }) {
   return (
     <>
       <style>{revealCss(template.effect)}</style>
+      <style>{entranceCss()}</style>
       <div className="flex justify-center gap-2 mb-3">
         <button
           onClick={() => setMode("desktop")}
@@ -67,14 +68,14 @@ export default function ScrollPreview({ template, getSlotValue }) {
                 <div style={{ width: "100%", height: "100%", background: "#eee", borderRadius: radius }} />
               );
               return (
-                <div key={s.id} data-reveal={template.effect} style={style}>
+                <div key={s.id} data-reveal={template.entrance ? undefined : template.effect} style={style}>
                   {img}
                 </div>
               );
             }
             if (s.type === "lens") {
               return (
-                <div key={s.id} data-reveal={template.effect} style={{ ...style, borderRadius: imgRadius(s), overflow: "hidden" }}>
+                <div key={s.id} data-reveal={template.entrance ? undefined : template.effect} style={{ ...style, borderRadius: imgRadius(s), overflow: "hidden" }}>
                   {v?.dataUrl ? (
                     <LensLayer src={v.dataUrl} radius={s.lensRadius || 130} />
                   ) : (
@@ -88,7 +89,7 @@ export default function ScrollPreview({ template, getSlotValue }) {
                 return (
                   <div
                     key={s.id}
-                    data-reveal={template.effect}
+                    data-reveal={template.entrance ? undefined : template.effect}
                     style={{ ...style, display: "flex", alignItems: "center", justifyContent: "center", color: template.accent, fontWeight: 600, fontSize: 17 }}
                   >
                     {(v?.label || s.ph) + " →"}
@@ -98,7 +99,7 @@ export default function ScrollPreview({ template, getSlotValue }) {
               return (
                 <div
                   key={s.id}
-                  data-reveal={template.effect}
+                  data-reveal={template.entrance ? undefined : template.effect}
                   style={{ ...style, display: "flex", alignItems: "center", justifyContent: "center", background: template.accent, color: "#fff", fontWeight: 600, borderRadius: 6 }}
                 >
                   {v?.label || s.ph}
@@ -109,13 +110,16 @@ export default function ScrollPreview({ template, getSlotValue }) {
             return (
               <div
                 key={s.id}
-                data-reveal={template.effect}
+                data-reveal={template.entrance ? undefined : template.effect}
                 style={{ ...style, fontSize: ts.fontSize, fontWeight: ts.fontWeight, color: ts.color, textAlign: s.center ? "center" : "left", whiteSpace: "pre-wrap", lineHeight: 1.4 }}
               >
                 {v || s.ph}
               </div>
             );
           })}
+          {template.entrance && (
+            <div key={mode} data-entrance={template.entrance.type} style={{ "--entrance-color": template.bg }} />
+          )}
         </div>
       </div>
       <div className="text-xs text-gray-500 mt-2 text-center">枠の中を下にスクロールすると表示されます</div>

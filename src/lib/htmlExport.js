@@ -1,14 +1,14 @@
-import { CW, MW, revealCss, textStyle, imgRadius, flattenSections } from "./layout.js";
+import { CW, MW, revealCss, entranceCss, textStyle, imgRadius, flattenSections } from "./layout.js";
 
 export function escapeHtml(s = "") {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function renderSlotsHtml(slots, template, getSlotValue) {
-  return slots
+  const html = slots
     .map((s, idx) => {
       const pos = `position:absolute;left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;transition-delay:${idx * 90}ms;`;
-      const reveal = ` data-reveal="${template.effect}"`;
+      const reveal = template.entrance ? "" : ` data-reveal="${template.effect}"`;
       const v = getSlotValue(s.id);
       if (s.type === "lens") {
         const src = v?.dataUrl;
@@ -46,6 +46,9 @@ function renderSlotsHtml(slots, template, getSlotValue) {
       return `  <div style="${pos}font-family:system-ui,sans-serif;font-size:${ts.fontSize}px;font-weight:${ts.fontWeight};color:${ts.color};text-align:${s.center ? "center" : "left"};white-space:pre-wrap;line-height:1.4;"${reveal}>${text}</div>`;
     })
     .join("\n");
+  if (!template.entrance) return html;
+  const entrance = `  <div data-entrance="${template.entrance.type}" style="--entrance-color:${template.bg};"></div>`;
+  return `${html}\n${entrance}`;
 }
 
 export function buildHtml(template, getSlotValue) {
@@ -61,6 +64,7 @@ export function buildHtml(template, getSlotValue) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>マイページ</title>
 <style>${revealCss(template.effect)}
+${entranceCss()}
 html,body{margin:0;padding:0;background:#eee;}
 .stage-outer{position:relative;width:100%;overflow:hidden;}
 .stage{position:absolute;top:0;left:0;transform-origin:top left;background:${template.bg};}

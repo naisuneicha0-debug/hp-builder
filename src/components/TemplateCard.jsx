@@ -25,7 +25,7 @@ export default function TemplateCard({ tpl, onPick }) {
         <div className="text-xs text-gray-500 mt-1">{tpl.desc}</div>
         <div className="inline-flex items-center gap-1 mt-2 text-[11px] px-2 py-0.5 rounded-full" style={{ background: `${tpl.accent}1A`, color: tpl.accent }}>
           <Sparkles size={11} />
-          スクロールで{tpl.effectLabel}
+          {tpl.effectTrigger === "load" ? "読み込み時に" : "スクロールで"}{tpl.effectLabel}
         </div>
       </div>
     </button>
