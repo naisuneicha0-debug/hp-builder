@@ -23,6 +23,14 @@ export function revealCss(effect) {
 [data-reveal].is-visible{opacity:1 !important;transform:none !important;}`;
 }
 
+// Entrance effects fire once on mount/page-load, unlike the scroll-triggered
+// [data-reveal] effects above. Pure CSS (an animation, not a class toggled by
+// IntersectionObserver) so no script is needed to drive it.
+export function entranceCss() {
+  return `@keyframes circle-wipe-in{from{clip-path:circle(150% at 50% 50%);}to{clip-path:circle(0% at 50% 50%);}}
+[data-entrance="circle-wipe"]{position:absolute;inset:0;background:var(--entrance-color,#000);animation:circle-wipe-in 1.1s cubic-bezier(.65,0,.35,1) forwards;pointer-events:none;z-index:50;}`;
+}
+
 export function textStyle(slot, template) {
   return {
     fontSize: slot.fontSize ?? (slot.role === "title" ? 26 : 15),
